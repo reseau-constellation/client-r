@@ -31,7 +31,7 @@ installerConstellation <- function() {
 #' @export
 #'
 
-lancerServeur <- function(port=NULL, dossier = NULL, exe = "constl") {
+lancerServeur <- function(port=NULL, dossier = NULL, mode = NULL, exe = "constl") {
   # open /Applications/RStudio.app
   # https://community.rstudio.com/t/how-to-get-rstudio-ide-to-use-the-correct-terminal-path-in-mac-os-x/131528/6
 
@@ -46,6 +46,9 @@ lancerServeur <- function(port=NULL, dossier = NULL, exe = "constl") {
   }
   if (!is.null(dossier)) {
     commande <- c(commande, "--dossier", dossier)
+  }
+  if (!is.null(mode)) {
+    commande <- c(commande, "--mode", mode)
   }
 
   p <- processx::process$new(exe, commande, stdout = "|", stdin = "|", encoding = "UTF-8")
@@ -91,7 +94,7 @@ lancerServeur <- function(port=NULL, dossier = NULL, exe = "constl") {
 
 #' Exécuter du code dans le contexte d'un serveur Constellation, et fermer le serveur par la suite.
 #'
-#' @param code Le code à exécuter. Ce code doit être une fonction qui prend le `port` du serveur comme unique paramètre.
+#' @param code Le code à exécuter. Ce code doit être une fonction qui prend le `port` et le `codeSecret` du serveur comme uniques paramètres.
 #' @param ... Arguments qui seront passés directement à `constellationR::lancerServeur`.
 #'
 #' @return Le résultat de la fonction `code`.

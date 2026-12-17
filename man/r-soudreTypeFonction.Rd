@@ -16,7 +16,7 @@ Le type de fonction, soit "suivi", "action", ou "recherche".
 Essaie de deviner de quel type est une fonction Constellation.
 }
 \examples{
-typeFonction <- résoudreTypeFonction("recherche.rechercherVariablesSelonNom")
+typeFonction <- résoudreTypeFonction("variables.recherche.selonNom")
 typeFonction == "recherche"
 
 }

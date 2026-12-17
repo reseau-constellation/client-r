@@ -17,7 +17,7 @@ testthat::test_that("Auto-détection type suivi", {
 })
 
 testthat::test_that("Auto-détection type recherche", {
-  résolu <- résoudreTypeFonction("rechercher.rechercherBdsSelonNom")
+  résolu <- résoudreTypeFonction("bds.recherche.selonNom")
   testthat::expect_equal(résolu, "recherche")
 })
 

@@ -28,7 +28,7 @@ library(constellationR)
 constellationR::avecClientEtServeur(
   function (client) {
     # Accéder l'identifiant du compte
-    idCompte <- client$appeler("obtIdCompte")
+    idCompte <- client$appeler("compte.obtIdCompte")
     
     # Créer une nouvelle base de données
     idBd <- client$appeler(
@@ -47,7 +47,7 @@ library(constellationR)
 constellationR::avecClientEtServeur(
   function (client) {
     oublier <- client$appeler(
-      "bds.suivreNomsBd",
+      "bds.suivreNoms",
       list(
         idBd = idBd,
         f = print
@@ -69,7 +69,7 @@ library(constellationR)
 constellationR::avecClientEtServeur(
   function (client) {
     nomsBd <- client$appeler(
-      "bds.suivreNomsBd",
+      "bds.suivreNoms",
       list(
         idBd = idBd
       )
@@ -90,8 +90,8 @@ constellationR::avecClientEtServeur(
       variablesTrouvées <<- sapply(résultats, (\(x) x$id))
     }
     retour <- client$rechercher(
-      "recherche.rechercherVariablesSelonNom",
-      list(nomVariable="oiseaux", nRésultatsDésirés = 10, f = f)
+      "variables.recherche.selonNom",
+      list(nomVariable="oiseaux", f = f)
     )
 
     idVariableAudio <- client$action(
@@ -99,7 +99,7 @@ constellationR::avecClientEtServeur(
     )
 
     client$action(
-      "variables.sauvegarderNomVariable",
+      "variables.sauvegarderNom",
       list(idVariable=idVariableAudio, langue="fr", nom="Audio oiseaux")
     )
 
@@ -108,19 +108,19 @@ constellationR::avecClientEtServeur(
     )
 
     client$action(
-      "variables.sauvegarderNomVariable",
+      "variables.sauvegarderNom",
       list(idVariable=idVariableNom, langue="fr", nom="Nom oiseau")
     )
     
-    retour$fChangerN(1)
+    retour$n(1)
     
     Sys.sleep(2)
     
-    retour$fChangerN(4)
+    retour$n(4)
     
     Sys.sleep(2)
     
-    retour$fOublier()
+    retour$oublier()
   }
 )
 ```

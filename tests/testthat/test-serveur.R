@@ -4,6 +4,7 @@ avecServeurTest <- function(code, ...) {
 
   params <- list(...)
   if (is.null(params$dossier)) params$dossier <- dossier
+  params$mode <- "dév"
 
   # Effacer le dossier temporaire une fois qu'on a fini
   on.exit(unlink(dossier, recursive = TRUE), add = TRUE)

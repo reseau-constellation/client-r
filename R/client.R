@@ -71,7 +71,7 @@ Client <- R6Class(
       })
 
       private$ws$onMessage(function(event) {
-        m <- jsonlite::fromJSON(event$data, simplifyDataFrame = FALSE)
+        m <- jsonlite::fromJSON(event$data, simplifyVector = FALSE, simplifyDataFrame = FALSE)
         écouteur <- private$écouteurs[[m$idRequête]]
         if (is.null(écouteur)) {
           return()
@@ -86,7 +86,7 @@ Client <- R6Class(
               messageOublierSuivi <- list(
                 type='retour',
                 idRequête=m$idRequête,
-                fonction="fOublier"
+                fonction="oublier"
               )
               private$envoyerMessage(messageOublierSuivi)
             })
@@ -94,13 +94,13 @@ Client <- R6Class(
             fonctions <- list()
 
             for (fonc in m$fonctions) {
-              if (fonc == 'fOublier') {
+              if (fonc == 'oublier') {
                 fonctions[[fonc]] <- function() {
                   private$écouteurs[[m$idRequête]] <- NULL
                   messageOublierSuivi <- list(
                     type='retour',
                     idRequête=m$idRequête,
-                    fonction="fOublier"
+                    fonction="oublier"
                   )
                   private$envoyerMessage(messageOublierSuivi)
                 }
@@ -205,9 +205,9 @@ Client <- R6Class(
       nomFonction <- résoudreNomFonction(fonction)
       idRequête <- uuid::UUIDgenerate()
 
-      fOublier <- NULL
+      oublier <- NULL
       résoudre <- function(f) {
-        fOublier <<- f
+        oublier <<- f
       }
 
       fErreur <- function(erreur) {stop(paste("Il y a eu une erreur :", nomFonction, "paramètres", paramètres, erreur))}
@@ -234,13 +234,13 @@ Client <- R6Class(
       )
 
       private$envoyerMessage(messageSuivi)
-      retry::wait_until(!is.null(fOublier), timeout = patience)
+      retry::wait_until(!is.null(oublier), timeout = patience)
 
       if (appelléAvecFonction) {
-        return(fOublier)
+        return(oublier)
       } else {
         retry::wait_until(condition(résultatSuivi), timeout = patience)
-        fOublier()
+        oublier()
         return(résultatSuivi)
       }
 
@@ -248,7 +248,7 @@ Client <- R6Class(
 
     #' Fonction pour invoquer une recherche sur Constellation.
     #'
-    #' @param fonction Le nom de la fonction à invoquer (p. ex., "recherche.rechercherVariablesSelonNom")
+    #' @param fonction Le nom de la fonction à invoquer (p. ex., "variables.recherche.selonNom")
     #' @param paramètres Liste nommée avec les paramètres de la fonction
     #' @param nomArgFonction Le nom du paramètre correspondant à la fonction
     #' de suivi (voir documentation IPA Constellation).
@@ -301,7 +301,7 @@ Client <- R6Class(
         return(retour)
       } else {
         retry::wait_until(!is.null(résultatRecherche), timeout = patience)
-        retour$fOublier()
+        retour$oublier()
         return(résultatRecherche)
       }
 
@@ -354,15 +354,16 @@ Client <- R6Class(
 
     #' Fonction rapide pour obtenir des données d'un tableau en format tibble
     #'
+    #' @param idBd L'identifiant de la base de données
     #' @param idTableau L'identifiant du tableau
     #' @param langues Liste optionnelle des langues (en ordre de préférence) dans lesquelles on veut obtenir les résultats
     #'
     #' @return Les données en format tibble::tibble
     #'
-    obtDonnéesTableau = function(idTableau, langues=NULL) {
+    obtDonnéesTableau = function(idBd, idTableau, langues=NULL) {
       données <- self$suivre(
-        "tableaux.suivreDonnéesExportation",
-        paramètres = list(idTableau=idTableau, langues=langues)
+        "bds.tableaux.suivreDonnéesExportation",
+        paramètres = list(idStructure=idBd, idTableau=idTableau, langues=langues)
       )
       td <- donnéesTableauÀTrame(données["données"])
 
@@ -372,25 +373,23 @@ Client <- R6Class(
     #' Fonction rapide pour obtenir des données d'une nuée en format tibble
     #'
     #' @param idNuée L'identifiant de la nuée
-    #' @param clefTableau La clef du tableau d'intérêt
+    #' @param idTableau L'identifiant du tableau d'intérêt
     #' @param langues Liste optionnelle des langues (en ordre de préférence) dans lesquelles on veut obtenir les résultats
-    #' @param nRésultatsDésirés Le nombre de résultats désirés
     #'
     #' @return Les données en format tibble::tibble
     #'
     obtDonnéesTableauNuée = function(
-      idNuée, clefTableau, nRésultatsDésirés=100, langues=NULL
+      idNuée, idTableau, langues=NULL
     ) {
       données <- self$suivre(
-        "nuées.suivreDonnéesExportationTableau",
+        "nuées.tableaux.suivreDonnéesExportation",
         paramètres = list(
-          idNuée=idNuée,
-          clefTableau=clefTableau,
-          nRésultatsDésirés=nRésultatsDésirés,
+          idStructure=idNuée,
+          idTableau=idTableau,
           langues=langues
         )
       )
-
+      print(données)
       return(donnéesNuéeÀTrame(données["données"]))
     },
 

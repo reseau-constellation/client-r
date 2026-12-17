@@ -10,133 +10,135 @@ s'occuperont de la création et de la fermeture du client pour vous.
 }
 \section{Methods}{
 \subsection{Public methods}{
-\itemize{
-\item \href{#method-ClientConstellation-new}{\code{Client$new()}}
-\item \href{#method-ClientConstellation-action}{\code{Client$action()}}
-\item \href{#method-ClientConstellation-suivre}{\code{Client$suivre()}}
-\item \href{#method-ClientConstellation-rechercher}{\code{Client$rechercher()}}
-\item \href{#method-ClientConstellation-appeler}{\code{Client$appeler()}}
-\item \href{#method-ClientConstellation-enregistrerÉcoute}{\code{Client$enregistrerÉcoute()}}
-\item \href{#method-ClientConstellation-obtDonnéesTableau}{\code{Client$obtDonnéesTableau()}}
-\item \href{#method-ClientConstellation-obtDonnéesTableauNuée}{\code{Client$obtDonnéesTableauNuée()}}
-\item \href{#method-ClientConstellation-fermer}{\code{Client$fermer()}}
-\item \href{#method-ClientConstellation-clone}{\code{Client$clone()}}
-}
+  \itemize{
+    \item \href{#method-ClientConstellation-initialize}{\code{ClientConstellation$new()}}
+    \item \href{#method-ClientConstellation-action}{\code{ClientConstellation$action()}}
+    \item \href{#method-ClientConstellation-suivre}{\code{ClientConstellation$suivre()}}
+    \item \href{#method-ClientConstellation-rechercher}{\code{ClientConstellation$rechercher()}}
+    \item \href{#method-ClientConstellation-appeler}{\code{ClientConstellation$appeler()}}
+    \item \href{#method-ClientConstellation-enregistrerÉcoute}{\code{ClientConstellation$enregistrerÉcoute()}}
+    \item \href{#method-ClientConstellation-obtDonnéesTableau}{\code{ClientConstellation$obtDonnéesTableau()}}
+    \item \href{#method-ClientConstellation-obtDonnéesTableauNuée}{\code{ClientConstellation$obtDonnéesTableauNuée()}}
+    \item \href{#method-ClientConstellation-fermer}{\code{ClientConstellation$fermer()}}
+    \item \href{#method-ClientConstellation-clone}{\code{ClientConstellation$clone()}}
+  }
 }
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ClientConstellation-new"></a>}}
-\if{latex}{\out{\hypertarget{method-ClientConstellation-new}{}}}
-\subsection{Method \code{new()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$new(port, codeSecret = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{port}}{Le numéro du port local sur lequel le serveur est ouvert, et auquel le client se connectera.}
-
-\item{\code{codeSecret}}{Le code secret pour pouvoir se connecter au serveur.
+\if{html}{\out{<a id="method-ClientConstellation-initialize"></a>}}
+\if{latex}{\out{\hypertarget{method-ClientConstellation-initialize}{}}}
+\subsection{\code{ClientConstellation$new()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$new(port, codeSecret = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{port}}{Le numéro du port local sur lequel le serveur est ouvert, et auquel le client se connectera.}
+      \item{\code{codeSecret}}{Le code secret pour pouvoir se connecter au serveur.
 
 Fonction pour invoquer un action sur Constellation.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-action"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-action}{}}}
-\subsection{Method \code{action()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$action(fonction, paramètres = NULL, patience = 15)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "variables.créerVariable")}
-
-\item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction}
-
-\item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
+\subsection{\code{ClientConstellation$action()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$action(fonction, paramètres = NULL, patience = 15)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "variables.créerVariable")}
+      \item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction}
+      \item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
 avant de perdre patience.}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Le résultat ded la fonction invoquée.
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Le résultat ded la fonction invoquée.
 
 Fonction pour invoquer un suivi sur Constellation.
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-suivre"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-suivre}{}}}
-\subsection{Method \code{suivre()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$suivre(
+\subsection{\code{ClientConstellation$suivre()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$suivre(
   fonction,
   paramètres = NULL,
   nomArgFonction = "f",
   condition = function(x) !is.null(x),
   patience = 15
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "profil.suivreNoms")}
-
-\item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction}
-
-\item{\code{nomArgFonction}}{Le nom du paramètre correspondant à la
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "profil.suivreNoms")}
+      \item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction}
+      \item{\code{nomArgFonction}}{Le nom du paramètre correspondant à la
 fonction de suivi (voir documentation IPA Constellation).
 "f" par défaut.}
-
-\item{\code{condition}}{Condition nécessaire pour valider le premier résultat
+      \item{\code{condition}}{Condition nécessaire pour valider le premier résultat
 à retourner. Uniquement utilisé si `paramètres[[nomArgFonction]]` n'existe pas.}
-
-\item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
+      \item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
 avant de perdre patience.}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Si `paramètres[[nomArgFonction]]` existe, cette fonction sera invoqué de manière
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Si `paramètres[[nomArgFonction]]` existe, cette fonction sera invoqué de manière
 continue chaque fois que les résultats changent, et la fonction
 `suivre` elle-même retournera une fonction pour annuler le suivi.
 Si `paramètres[[nomArgFonction]]` n'existe pas, retourne le premier résultat obtenu.
 
 Fonction pour invoquer une recherche sur Constellation.
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-rechercher"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-rechercher}{}}}
-\subsection{Method \code{rechercher()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$rechercher(fonction, paramètres, nomArgFonction = "f", patience = 15)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "recherche.rechercherVariablesSelonNom")}
-
-\item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction}
-
-\item{\code{nomArgFonction}}{Le nom du paramètre correspondant à la fonction
+\subsection{\code{ClientConstellation$rechercher()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$rechercher(
+  fonction,
+  paramètres,
+  nomArgFonction = "f",
+  patience = 15
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "recherche.rechercherVariablesSelonNom")}
+      \item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction}
+      \item{\code{nomArgFonction}}{Le nom du paramètre correspondant à la fonction
 de suivi (voir documentation IPA Constellation).
 "f" par défaut.}
-
-\item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
+      \item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
 avant de perdre patience.}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Si `paramètres[[nomArgFonction]]` existe, cette fonction sera invoqué de manière
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Si `paramètres[[nomArgFonction]]` existe, cette fonction sera invoqué de manière
 continue chaque fois que les résultats de la recherche changent, et la fonction
 `recherche` elle-même retournera des fonctions pour annuler la recherche et pour
 changer le nombre de résultats désirés. Si `paramètres[[nomArgFonction]]` n'existe
@@ -144,149 +146,147 @@ pas, retourne le premier résultat obtenu par la recherche.
 
 Fonction pour invoquer une fonction (action, recherche, ou suivi)
 de Constellation.
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-appeler"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-appeler}{}}}
-\subsection{Method \code{appeler()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$appeler(
+\subsection{\code{ClientConstellation$appeler()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$appeler(
   fonction,
   paramètres = NULL,
   nomArgFonction = "f",
   patience = 45
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "bds.créerBd")}
-
-\item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction, si approprié}
-
-\item{\code{nomArgFonction}}{S'il s'agit d'un fonction de suivi ou de recherche, le nom du paramètre
+)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{fonction}}{Le nom de la fonction à invoquer (p. ex., "bds.créerBd")}
+      \item{\code{paramètres}}{Liste nommée avec les paramètres de la fonction, si approprié}
+      \item{\code{nomArgFonction}}{S'il s'agit d'un fonction de suivi ou de recherche, le nom du paramètre
 correspondant à la fonction de suivi (voir documentation IPA Constellation).
 "f" par défaut.}
-
-\item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
+      \item{\code{patience}}{Le nombre de secondes qu'on va attendre pour une réponse
 avant de perdre patience.}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Le résultat de la fonction
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Le résultat de la fonction
 
 Méthode privée. Touche pas.
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-enregistrerÉcoute"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-enregistrerÉcoute}{}}}
-\subsection{Method \code{enregistrerÉcoute()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$enregistrerÉcoute(idRequête, résoudre, rejeter, f = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{idRequête}}{Identifiant unique}
-
-\item{\code{résoudre}}{Fonction résolution}
-
-\item{\code{rejeter}}{Fonction rejet}
-
-\item{\code{f}}{Fonction de suivi
+\subsection{\code{ClientConstellation$enregistrerÉcoute()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$enregistrerÉcoute(idRequête, résoudre, rejeter, f = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{idRequête}}{Identifiant unique}
+      \item{\code{résoudre}}{Fonction résolution}
+      \item{\code{rejeter}}{Fonction rejet}
+      \item{\code{f}}{Fonction de suivi
 
 Fonction rapide pour obtenir des données d'un tableau en format tibble}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
-\if{html}{\out{</div>}}
-}
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-obtDonnéesTableau"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-obtDonnéesTableau}{}}}
-\subsection{Method \code{obtDonnéesTableau()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$obtDonnéesTableau(idTableau, langues = NULL)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{idTableau}}{L'identifiant du tableau}
-
-\item{\code{langues}}{Liste optionnelle des langues (en ordre de préférence) dans lesquelles on veut obtenir les résultats}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Les données en format tibble::tibble
+\subsection{\code{ClientConstellation$obtDonnéesTableau()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$obtDonnéesTableau(idBd, idTableau, langues = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{idBd}}{L'identifiant de la base de données}
+      \item{\code{idTableau}}{L'identifiant du tableau}
+      \item{\code{langues}}{Liste optionnelle des langues (en ordre de préférence) dans lesquelles on veut obtenir les résultats}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Les données en format tibble::tibble
 
 Fonction rapide pour obtenir des données d'une nuée en format tibble
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-obtDonnéesTableauNuée"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-obtDonnéesTableauNuée}{}}}
-\subsection{Method \code{obtDonnéesTableauNuée()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$obtDonnéesTableauNuée(
-  idNuée,
-  clefTableau,
-  nRésultatsDésirés = 100,
-  langues = NULL
-)}\if{html}{\out{</div>}}
-}
-
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{idNuée}}{L'identifiant de la nuée}
-
-\item{\code{clefTableau}}{La clef du tableau d'intérêt}
-
-\item{\code{nRésultatsDésirés}}{Le nombre de résultats désirés}
-
-\item{\code{langues}}{Liste optionnelle des langues (en ordre de préférence) dans lesquelles on veut obtenir les résultats}
-}
-\if{html}{\out{</div>}}
-}
-\subsection{Returns}{
-Les données en format tibble::tibble
+\subsection{\code{ClientConstellation$obtDonnéesTableauNuée()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$obtDonnéesTableauNuée(idNuée, idTableau, langues = NULL)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{idNuée}}{L'identifiant de la nuée}
+      \item{\code{idTableau}}{L'identifiant du tableau d'intérêt}
+      \item{\code{langues}}{Liste optionnelle des langues (en ordre de préférence) dans lesquelles on veut obtenir les résultats}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Les données en format tibble::tibble
 
 Fermer le client
+  }
 }
-}
+
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-fermer"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-fermer}{}}}
-\subsection{Method \code{fermer()}}{
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$fermer()}\if{html}{\out{</div>}}
+\subsection{\code{ClientConstellation$fermer()}}{
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$fermer()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Rien
+  }
 }
 
-\subsection{Returns}{
-Rien
-}
-}
 \if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ClientConstellation-clone"></a>}}
 \if{latex}{\out{\hypertarget{method-ClientConstellation-clone}{}}}
-\subsection{Method \code{clone()}}{
-The objects of this class are cloneable with this method.
-\subsection{Usage}{
-\if{html}{\out{<div class="r">}}\preformatted{Client$clone(deep = FALSE)}\if{html}{\out{</div>}}
+\subsection{\code{ClientConstellation$clone()}}{
+  The objects of this class are cloneable with this method.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ClientConstellation$clone(deep = FALSE)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{deep}}{Whether to make a deep clone.}
+    }
+    \if{html}{\out{</div>}}
+  }
 }
 
-\subsection{Arguments}{
-\if{html}{\out{<div class="arguments">}}
-\describe{
-\item{\code{deep}}{Whether to make a deep clone.}
-}
-\if{html}{\out{</div>}}
-}
-}
 }

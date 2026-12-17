@@ -8,7 +8,7 @@
 #' @export
 #'
 #' @examples
-#' typeFonction <- résoudreTypeFonction("recherche.rechercherVariablesSelonNom")
+#' typeFonction <- résoudreTypeFonction("variables.recherche.selonNom")
 #' typeFonction == "recherche"
 #'
 résoudreTypeFonction <- function(nomFonction) {
@@ -16,7 +16,7 @@ résoudreTypeFonction <- function(nomFonction) {
   nomFonction <- nomRésolu[length(nomRésolu)]
   if (startsWith(nomFonction, "suivre")) {
     return("suivi")
-  } else if (startsWith(nomFonction, "rechercher")) {
+  } else if ("recherche" %in% nomRésolu) {
     return("recherche")
   }
   return("action")
@@ -90,5 +90,11 @@ donnéesTableauÀTrame <- function(données) {
 #' td <- donnéesTableauÀTrame(données["données"])
 #'
 donnéesNuéeÀTrame <- function(données) {
-  return(donnéesTableauÀTrame(données))
+  print(données)
+  donnéesPourTrame <- sapply(
+    données,
+    function (x) c(list(idBd = x$idBd, auteurs = x$auteurs), x$données)
+  )
+  print(donnéesPourTrame)
+  return(donnéesTableauÀTrame(donnéesPourTrame))
 }
