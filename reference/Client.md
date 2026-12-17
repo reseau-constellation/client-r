@@ -10,33 +10,33 @@ de la fermeture du client pour vous.
 
 ### Public methods
 
-- [`Client$new()`](#method-ClientConstellation-new)
+- [`ClientConstellation$new()`](#method-ClientConstellation-initialize)
 
-- [`Client$action()`](#method-ClientConstellation-action)
+- [`ClientConstellation$action()`](#method-ClientConstellation-action)
 
-- [`Client$suivre()`](#method-ClientConstellation-suivre)
+- [`ClientConstellation$suivre()`](#method-ClientConstellation-suivre)
 
-- [`Client$rechercher()`](#method-ClientConstellation-rechercher)
+- [`ClientConstellation$rechercher()`](#method-ClientConstellation-rechercher)
 
-- [`Client$appeler()`](#method-ClientConstellation-appeler)
+- [`ClientConstellation$appeler()`](#method-ClientConstellation-appeler)
 
-- [`Client$enregistrerÉcoute()`](#method-ClientConstellation-enregistrer%C3%89coute)
+- [`ClientConstellation$enregistrerÉcoute()`](#method-ClientConstellation-enregistrer%C3%89coute)
 
-- [`Client$obtDonnéesTableau()`](#method-ClientConstellation-obtDonn%C3%A9esTableau)
+- [`ClientConstellation$obtDonnéesTableau()`](#method-ClientConstellation-obtDonn%C3%A9esTableau)
 
-- [`Client$obtDonnéesTableauNuée()`](#method-ClientConstellation-obtDonn%C3%A9esTableauNu%C3%A9e)
+- [`ClientConstellation$obtDonnéesTableauNuée()`](#method-ClientConstellation-obtDonn%C3%A9esTableauNu%C3%A9e)
 
-- [`Client$fermer()`](#method-ClientConstellation-fermer)
+- [`ClientConstellation$fermer()`](#method-ClientConstellation-fermer)
 
-- [`Client$clone()`](#method-ClientConstellation-clone)
+- [`ClientConstellation$clone()`](#method-ClientConstellation-clone)
 
 ------------------------------------------------------------------------
 
-### Method `new()`
+### `ClientConstellation$new()`
 
 #### Usage
 
-    Client$new(port, codeSecret = NULL)
+    ClientConstellation$new(port, codeSecret = NULL)
 
 #### Arguments
 
@@ -53,11 +53,11 @@ de la fermeture du client pour vous.
 
 ------------------------------------------------------------------------
 
-### Method `action()`
+### `ClientConstellation$action()`
 
 #### Usage
 
-    Client$action(fonction, paramètres = NULL, patience = 15)
+    ClientConstellation$action(fonction, paramètres = NULL, patience = 15)
 
 #### Arguments
 
@@ -82,11 +82,11 @@ Fonction pour invoquer un suivi sur Constellation.
 
 ------------------------------------------------------------------------
 
-### Method `suivre()`
+### `ClientConstellation$suivre()`
 
 #### Usage
 
-    Client$suivre(
+    ClientConstellation$suivre(
       fonction,
       paramètres = NULL,
       nomArgFonction = "f",
@@ -132,11 +132,16 @@ Fonction pour invoquer une recherche sur Constellation.
 
 ------------------------------------------------------------------------
 
-### Method `rechercher()`
+### `ClientConstellation$rechercher()`
 
 #### Usage
 
-    Client$rechercher(fonction, paramètres, nomArgFonction = "f", patience = 15)
+    ClientConstellation$rechercher(
+      fonction,
+      paramètres,
+      nomArgFonction = "f",
+      patience = 15
+    )
 
 #### Arguments
 
@@ -173,11 +178,11 @@ Constellation.
 
 ------------------------------------------------------------------------
 
-### Method `appeler()`
+### `ClientConstellation$appeler()`
 
 #### Usage
 
-    Client$appeler(
+    ClientConstellation$appeler(
       fonction,
       paramètres = NULL,
       nomArgFonction = "f",
@@ -213,11 +218,11 @@ Méthode privée. Touche pas.
 
 ------------------------------------------------------------------------
 
-### Method `enregistrerÉcoute()`
+### `ClientConstellation$enregistrerÉcoute()`
 
 #### Usage
 
-    Client$enregistrerÉcoute(idRequête, résoudre, rejeter, f = NULL)
+    ClientConstellation$enregistrerÉcoute(idRequête, résoudre, rejeter, f = NULL)
 
 #### Arguments
 
@@ -241,13 +246,17 @@ Méthode privée. Touche pas.
 
 ------------------------------------------------------------------------
 
-### Method `obtDonnéesTableau()`
+### `ClientConstellation$obtDonnéesTableau()`
 
 #### Usage
 
-    Client$obtDonnéesTableau(idTableau, langues = NULL)
+    ClientConstellation$obtDonnéesTableau(idBd, idTableau, langues = NULL)
 
 #### Arguments
+
+- `idBd`:
+
+  L'identifiant de la base de données
 
 - `idTableau`:
 
@@ -266,16 +275,11 @@ Fonction rapide pour obtenir des données d'une nuée en format tibble
 
 ------------------------------------------------------------------------
 
-### Method `obtDonnéesTableauNuée()`
+### `ClientConstellation$obtDonnéesTableauNuée()`
 
 #### Usage
 
-    Client$obtDonnéesTableauNuée(
-      idNuée,
-      clefTableau,
-      nRésultatsDésirés = 100,
-      langues = NULL
-    )
+    ClientConstellation$obtDonnéesTableauNuée(idNuée, idTableau, langues = NULL)
 
 #### Arguments
 
@@ -283,13 +287,9 @@ Fonction rapide pour obtenir des données d'une nuée en format tibble
 
   L'identifiant de la nuée
 
-- `clefTableau`:
+- `idTableau`:
 
-  La clef du tableau d'intérêt
-
-- `nRésultatsDésirés`:
-
-  Le nombre de résultats désirés
+  L'identifiant du tableau d'intérêt
 
 - `langues`:
 
@@ -304,11 +304,11 @@ Fermer le client
 
 ------------------------------------------------------------------------
 
-### Method `fermer()`
+### `ClientConstellation$fermer()`
 
 #### Usage
 
-    Client$fermer()
+    ClientConstellation$fermer()
 
 #### Returns
 
@@ -316,13 +316,13 @@ Rien
 
 ------------------------------------------------------------------------
 
-### Method `clone()`
+### `ClientConstellation$clone()`
 
 The objects of this class are cloneable with this method.
 
 #### Usage
 
-    Client$clone(deep = FALSE)
+    ClientConstellation$clone(deep = FALSE)
 
 #### Arguments
 

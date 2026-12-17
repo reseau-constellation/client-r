@@ -23,7 +23,7 @@ Le type de fonction, soit "suivi", "action", ou "recherche".
 ## Examples
 
 ``` r
-typeFonction <- résoudreTypeFonction("recherche.rechercherVariablesSelonNom")
+typeFonction <- résoudreTypeFonction("variables.recherche.selonNom")
 typeFonction == "recherche"
 #> [1] TRUE
 ```
