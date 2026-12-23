@@ -32,4 +32,28 @@ données <- jsonlite::fromJSON(
   simplifyDataFrame = FALSE
  )
 td <- donnéesTableauÀTrame(données["données"])
+#> [1] "donnéesTableauÀTrame"
+#> $données
+#> $données[[1]]
+#> $données[[1]]$col1
+#> [1] 123
+#> 
+#> $données[[1]]$auteur
+#> [1] "/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH"
+#> 
+#> 
+#> $données[[2]]
+#> $données[[2]]$col2
+#> [1] "abc"
+#> 
+#> $données[[2]]$col1
+#> [1] 456
+#> 
+#> $données[[2]]$auteur
+#> [1] "/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH"
+#> 
+#> 
+#> 
+#> [1] "colonnes"
+#> NULL
 ```
