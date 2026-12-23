@@ -59,12 +59,7 @@ résoudreNomFonction <- function(nomFonction) {
 #' td <- donnéesTableauÀTrame(données["données"])
 #'
 donnéesTableauÀTrame <- function(données) {
-  print("donnéesTableauÀTrame")
-  print(données)
-
   colonnes <- unique(unlist(as.vector(sapply(données, function (x) names(x)))))
-  print("colonnes")
-  print(colonnes)
   nRangées <- length(données)
 
   trame_données <- data.frame(matrix(nrow=nRangées, ncol=length(colonnes)))
@@ -96,17 +91,15 @@ donnéesTableauÀTrame <- function(données) {
 #' td <- donnéesTableauÀTrame(données["données"])
 #'
 donnéesNuéeÀTrame <- function(données) {
-  matrice <- sapply(
+  donnéesPourTrame <- sapply(
     données,
     function (x) c(c(idBd = x$idBd, auteurs = x$auteurs), x$données$données)
   )
-  print("donnéesPourTrame - matrice")
-  print(matrice)
-  print("donnéesPourTrame - as.data.frame")
-  print(as.data.frame(matrice))
 
-  donnéesPourTrame <- as.list(as.data.frame(matrice))
-  names(donnéesPourTrame) <- NULL
+  if (class(donnéesPourTrame)[[1]] == "matrix") {
+    donnéesPourTrame <- as.list(as.data.frame(donnéesPourTrame))
+    names(donnéesPourTrame) <- NULL
+  }
 
   return(donnéesTableauÀTrame(donnéesPourTrame))
 
