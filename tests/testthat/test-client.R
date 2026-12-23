@@ -214,8 +214,10 @@ avecClientEtServeurTest(
       référence <- tibble::tibble(colNumérique=c(123, 456), auteurs=c(idCompte, idCompte), idBd=c(idBd, idBd))
       names(référence)[names(référence) == "colNumérique"] <- idCol
 
+      # Ordonner les colonnes
       testthat::expect_equal(
-        données, référence
+        données %>% select(order(colnames(données))),
+        référence %>% select(order(colnames(référence)))
       )
     })
   }

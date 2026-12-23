@@ -59,13 +59,18 @@ résoudreNomFonction <- function(nomFonction) {
 #' td <- donnéesTableauÀTrame(données["données"])
 #'
 donnéesTableauÀTrame <- function(données) {
-  colonnes <- unique(unlist(as.vector(sapply(données[[1]], function (x) names(x)))))
-  nRangées <- length(données[[1]])
+  print("donnéesTableauÀTrame")
+  print(données)
+
+  colonnes <- unique(unlist(as.vector(sapply(données, function (x) names(x)))))
+  print("colonnes")
+  print(colonnes)
+  nRangées <- length(données)
 
   trame_données <- data.frame(matrix(nrow=nRangées, ncol=length(colonnes)))
   colnames(trame_données) <- colonnes
   for (colonne in colonnes) {
-    trame_données[[colonne]] <- sapply(données[[1]], function (x) if (is.null(x[[colonne]])) NA else x[[colonne]])
+    trame_données[[colonne]] <- sapply(données, function (x) if (is.null(x[[colonne]])) NA else x[[colonne]])
   }
   return(as_tibble(trame_données))
 }
@@ -79,22 +84,30 @@ donnéesTableauÀTrame <- function(données) {
 #'
 #' @examples
 #' données <- jsonlite::fromJSON(
-#'   "{\"données\":[
-#'      {\"col1\":123,
-#'      \"auteur\": \"/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH\"},
-#'      {\"col2\":\"abc\",\"col1\":456,
-#'      \"auteur\": \"/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH\"
-#'      }]}",
-#'   simplifyDataFrame = FALSE
-#'  )
+#' "{\"données\":[
+#'          {\"données\": {\"données\":{\"col1\":123}},
+#'          \"auteurs\": [\"/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH\"],
+#'          \"idBd\": \"/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH\"},
+#'          {\"données\":{\"données\":{\"col2\":\"abc\",\"col1\":456}},
+#'          \"auteurs\": [\"/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH\"], \"idBd\": \"/orbitdb/zdpuB1wjvzSEsY9YZ4Z2kUEX2DLzwV9G8LCQnzfLccHgY1LdH\"
+#'          }]}",
+#'simplifyDataFrame = FALSE
+#')
 #' td <- donnéesTableauÀTrame(données["données"])
 #'
 donnéesNuéeÀTrame <- function(données) {
-  print(données)
-  donnéesPourTrame <- sapply(
+  matrice <- sapply(
     données,
-    function (x) c(list(idBd = x$idBd, auteurs = x$auteurs), x$données)
+    function (x) c(c(idBd = x$idBd, auteurs = x$auteurs), x$données$données)
   )
-  print(donnéesPourTrame)
+  print("donnéesPourTrame - matrice")
+  print(matrice)
+  print("donnéesPourTrame - as.data.frame")
+  print(as.data.frame(matrice))
+
+  donnéesPourTrame <- as.list(as.data.frame(matrice))
+  names(donnéesPourTrame) <- NULL
+
   return(donnéesTableauÀTrame(donnéesPourTrame))
+
 }

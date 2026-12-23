@@ -123,6 +123,8 @@ Client <- R6Class(
         } else if (m$type == 'erreur') {
           écouteur$rejeter(m$erreur)
           private$écouteurs[[m$idRequête]] <- NULL
+        } else if (m$type == 'confirmation') {
+          # Rien à faire pour l'instant
         } else {
           stop(paste('Type de message non reconnnu :', m$type, sep=''))
         }
@@ -365,7 +367,7 @@ Client <- R6Class(
         "bds.tableaux.suivreDonnéesExportation",
         paramètres = list(idStructure=idBd, idTableau=idTableau, langues=langues)
       )
-      td <- donnéesTableauÀTrame(données["données"])
+      td <- donnéesTableauÀTrame(données["données"][[1]])
 
       return(td)
     },
@@ -389,8 +391,8 @@ Client <- R6Class(
           langues=langues
         )
       )
-      print(données)
-      return(donnéesNuéeÀTrame(données["données"]))
+
+      return(donnéesNuéeÀTrame(données[["données"]]))
     },
 
     #' Fermer le client
