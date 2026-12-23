@@ -29,22 +29,4 @@ données <- jsonlite::fromJSON("{
   , simplifyDataFrame = FALSE
  )
 td <- donnéesTableauÀTrame(données["données"])
-#> [1] "donnéesTableauÀTrame"
-#> $données
-#> $données[[1]]
-#> $données[[1]]$col1
-#> [1] 123
-#> 
-#> 
-#> $données[[2]]
-#> $données[[2]]$col2
-#> [1] "abc"
-#> 
-#> $données[[2]]$col1
-#> [1] 456
-#> 
-#> 
-#> 
-#> [1] "colonnes"
-#> NULL
 ```
